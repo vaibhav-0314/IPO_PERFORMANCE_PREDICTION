@@ -1,0 +1,21 @@
+company_name,sector,company_age,issue_size_cr,gmp_rs,sub_retail,sub_qib,sub_hni,listing_gain_pct,result_label
+Alpha Tech,Technology,8,1200,150,12.5,15.2,10.1,35.0,1
+HealthPlus Pharma,Pharma,15,800,60,5.2,8.4,4.1,18.0,1
+SafeBank Finance,Finance,25,1500,20,1.5,2.1,1.0,5.0,1
+GreenEnergy Ltd,Energy,5,600,-10,0.8,1.2,0.5,-4.0,0
+EduSmart Learning,Education,7,300,25,3.6,4.5,2.2,12.0,1
+FoodNest Retail,Retail,10,500,-5,0.9,1.1,0.6,-2.5,0
+TransLogistics,Logistics,12,900,40,2.8,3.5,1.9,15.0,1
+CityInfra Build,Infrastructure,18,2000,-15,0.6,0.9,0.3,-6.0,0
+MediCare Devices,Pharma,9,700,55,4.7,6.1,3.4,20.0,1
+AgriGrow Seeds,Agriculture,11,400,-8,1.0,1.3,0.7,-3.0,0
+FinCore Digital,Finance,6,950,80,7.5,9.2,5.8,25.0,1
+BrightMall Retail,Retail,14,650,-12,0.7,0.8,0.4,-5.5,0
+NeoCloud Data,Technology,4,1100,130,10.9,13.4,9.0,30.0,1
+RuralBank Micro,Finance,20,550,10,1.2,1.5,0.9,3.5,0
+CityRide Mobility,Automobile,5,750,45,3.9,4.8,2.7,14.5,1
+HealWell Hospitals,Healthcare,16,1300,70,6.2,7.9,4.3,22.0,1
+SunTextiles,Textile,22,480,-6,0.9,1.0,0.5,-2.0,0
+AeroParts Ltd,Manufacturing,13,900,35,2.6,3.1,1.8,11.0,1
+TechSoft Global,Technology,9,1400,95,8.1,10.3,6.2,27.0,1
+CityMart Retail,Retail,8,520,-9,0.8,1.1,0.6,-3.8,0

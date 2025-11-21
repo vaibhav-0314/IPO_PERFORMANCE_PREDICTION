@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>IPO Performance Prediction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid px-4">
+            <span class="navbar-brand brand-text">IPO ANALYTICS</span>
+        </div>
+    </nav>
+
+    <!-- STATIC TICKER BAR -->
+    <div class="ticker-bar">
+        <div class="ticker-inner">
+            <span class="ticker-item"><b>NIFTY50</b> <span class="ticker-up">+0.72%</span></span>
+            <span class="ticker-item"><b>BANKNIFTY</b> <span class="ticker-down">-0.34%</span></span>
+            <span class="ticker-item"><b>SENSEX</b> <span class="ticker-up">+0.21%</span></span>
+            <span class="ticker-item"><b>IPO-GMP</b> <span class="ticker-up">+18.4%</span></span>
+            <span class="ticker-item"><b>NIFTY50</b> <span class="ticker-up">+0.72%</span></span>
+            <span class="ticker-item"><b>BANKNIFTY</b> <span class="ticker-down">-0.34%</span></span>
+            <span class="ticker-item"><b>SENSEX</b> <span class="ticker-up">+0.21%</span></span>
+            <span class="ticker-item"><b>IPO-GMP</b> <span class="ticker-up">+18.4%</span></span>
+            <span class="ticker-item"><b>NIFTY50</b> <span class="ticker-up">+0.72%</span></span>
+            <span class="ticker-item"><b>BANKNIFTY</b> <span class="ticker-down">-0.34%</span></span>
+            <span class="ticker-item"><b>SENSEX</b> <span class="ticker-up">+0.21%</span></span>
+            <span class="ticker-item"><b>IPO-GMP</b> <span class="ticker-up">+18.4%</span></span>
+        </div>
+    </div>
+
+    <div class="container my-4">
+        <div class="card card-main p-4">
+            <div class="row g-4">
+
+                <!-- LEFT SIDE -->
+                <div class="col-lg-5 d-flex flex-column gap-3">
+
+                    <div class="card-section p-3">
+                        <h4>IPO Listing Performance (ML Model)</h4>
+                        <p class="text-secondary">
+                            A Random Forest model predicts IPO listing performance using GMP and subscription data.
+                        </p>
+                    </div>
+
+                    <div class="card-section p-3">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="metric-label">Accuracy</div>
+                                <div class="metric-value">{{ metrics.accuracy }}</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="metric-label">Total IPOs</div>
+                                <div class="metric-value">{{ metrics.total_samples }}</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="metric-label">Profit Ratio</div>
+                                <div class="metric-value">{{ metrics.profit_pct }}%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-section p-3">
+                        <h6>Feature Importance</h6>
+                        <canvas id="fiChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div class="col-lg-7 d-flex flex-column gap-3">
+
+                    <div class="card-section p-3">
+                        <h5>Simulate New IPO</h5>
+
+                        <form method="POST" class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label">Company Name</label>
+                                <input type="text" name="company_name" class="form-control" placeholder="e.g. Alpha Tech">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Sector</label>
+                                <select name="sector" class="form-select" required>
+                                    <option value="" disabled selected>Select sector</option>
+                                    <option value="Technology">Technology</option>
+                                    <option value="Finance">Finance</option>
+                                    <option value="Pharma">Pharma</option>
+                                    <option value="Retail">Retail</option>
+                                    <option value="Energy">Energy</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Company Age (years)</label>
+                                <input type="number" name="company_age" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Issue Size (₹ Cr)</label>
+                                <input type="number" name="issue_size_cr" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">GMP (₹)</label>
+                                <input type="number" name="gmp_rs" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Retail Subscription (x)</label>
+                                <input type="number" name="sub_retail" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">QIB Subscription (x)</label>
+                                <input type="number" name="sub_qib" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">HNI Subscription (x)</label>
+                                <input type="number" name="sub_hni" class="form-control" required>
+                            </div>
+
+                            <div class="col-12 text-end">
+                                <button class="btn btn-primary">Predict</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    {% if prediction %}
+                    <div class="card-section p-3 prediction-card {% if prediction.label == 1 %} prediction-profit {% else %} prediction-loss {% endif %}">
+                        <h5>Prediction Result</h5>
+
+                        <p class="mb-1">
+                            <strong>Company:</strong>
+                            <span class="company-name-text">{{ prediction.company_name or "Not specified" }}</span>
+                            <br>
+
+                            <strong>Sector:</strong>
+                            <span class="sector-name-text">{{ prediction.sector }}</span>
+                        </p>
+
+                        {% if prediction.label == 1 %}
+                        <p class="result-good">✔ PROFIT Expected</p>
+                        {% else %}
+                        <p class="result-bad">✘ LOSS Expected</p>
+                        {% endif %}
+
+                        <div class="mb-2">
+                            <strong>Probability of Loss:</strong>
+                            <div class="prob-bar-bg">
+                                <div class="prob-bar-fill-loss" data-prob-loss="{{ prediction.prob_loss }}"></div>
+                            </div>
+                            <small>Loss: {{ prediction.prob_loss }}</small>
+                        </div>
+
+                        <div class="mb-2">
+                            <strong>Probability of Profit:</strong>
+                            <div class="prob-bar-bg">
+                                <div class="prob-bar-fill-profit" data-prob-profit="{{ prediction.prob_profit }}"></div>
+                            </div>
+                            <small>Profit: {{ prediction.prob_profit }}</small>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <script>
+        renderFeatureImportance({{ fi_labels | tojson }}, {{ fi_values | tojson }});
+        applyProbabilityBars();
+    </script>
+
+</body>
+</html>
